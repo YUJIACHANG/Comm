@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simple-eda-yujiachang"
+version = "0.1.0"
+description = "Tiny EDA helper"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "Yujia Chang" }]
+dependencies = ["pandas>=1.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

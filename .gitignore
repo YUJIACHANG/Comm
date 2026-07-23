@@ -1,0 +1,13 @@
+# Build artifacts (generated — keep out of git)
+dist/
+build/
+*.egg-info/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
