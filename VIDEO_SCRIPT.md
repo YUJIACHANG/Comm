@@ -18,7 +18,8 @@
 | 點終端機，輸入並執行 `python -m pip install -e .` | "First, let me install it with pip." |
 | 等它跑完，指著 `Successfully installed` | "It installs with one dependency for the charts — matplotlib." |
 | 輸入 `python`,然後打 `import simple_eda as eda` | "Now I can import it anywhere — `import simple_eda as eda`." |
-| 切到 `README.md` 分頁,往下慢慢滑一遍 | "And here's the README — it shows the install command and a short usage example, so anyone can start in just a few lines." |
+| 切到 `README.md` 分頁,滑到頂部介紹 + **Project structure** 那段 | "And here's the README. It explains what the library is for, and shows the **project structure** — the code is split into `core.py` for the text analysis and `plots.py` for the charts, all re-exported so you just call `eda.something`." |
+| 繼續往下滑到 Install / Use / API 表格 | "It also has the install command, a short usage example, and an API table — so anyone can start in just a few lines." |
 
 ---
 

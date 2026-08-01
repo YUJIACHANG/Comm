@@ -3,6 +3,43 @@
 Tiny EDA **+ visualization** helper for pandas. A few small functions that
 summarize a DataFrame and draw clean, consistent charts of it.
 
+The idea is to make the *first five minutes* with a new dataset fast: instead
+of retyping the same `df.isna().sum()` and one-off matplotlib calls every
+time, you `import simple_eda as eda` and get a handful of well-named helpers
+that answer "what's in this data, and where are the gaps?" — with a
+consistent look, so every chart you make already matches.
+
+The library is split into two small modules:
+
+- **`core.py`** — text analysis. Returns plain objects (dicts, lists, pandas
+  Series), so there are no custom classes to learn.
+- **`plots.py`** — visualization. Each function draws a chart and returns its
+  matplotlib `Axes`, so you can save it or keep styling it.
+
+Everything is re-exported from the top level, so you only ever call
+`eda.something(df)`.
+
+## Project structure
+
+```
+simple-eda-project/
+├─ src/
+│  └─ simple_eda/
+│     ├─ __init__.py   # the public API — re-exports every function + __all__
+│     ├─ core.py       # analysis: summarize, missing, numeric/categorical_columns
+│     └─ plots.py      # visualization: plot_missing, plot_distribution, plot_correlation
+├─ examples/
+│  └─ demo.py          # runnable walkthrough on a sample dataset
+├─ tests/              # smoke tests for every function
+├─ README.md
+├─ pyproject.toml      # package name, version, dependencies
+└─ LICENSE             # MIT
+```
+
+Two names, one package: you **install** it as `simple-eda-yujiachang`
+(hyphens, used by pip/PyPI) but **import** it as `simple_eda` (underscores,
+required by Python).
+
 ## Install
 
 ```
