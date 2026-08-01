@@ -1,83 +1,54 @@
-# 2-min Video Script — simple_eda (VIZ Library)
+# 🎬 2-min Video Script — simple_eda (VIZ Library)
 
-> 英文是你對鏡頭講的話;`[中括號]` 是動作提示。目標 ~2:00。
-> 錄之前先把終端機、README、`python examples/demo.py` 的圖都準備好。
+**怎麼用:** 左欄 = 畫面要做的動作(中文提示);右欄 = 你對鏡頭唸的英文。
+由上往下照著做。總長抓 ~2:00。
 
----
-
-## Part 1 — pip install + import + README  ⏱ ~0:00–0:30
-
-> [畫面:VS Code 終端機]
-
-"Hi, this is my Python visualization library, **simple-eda-yujiachang**.
-Let me install it first."
-
-> [在終端機執行,讓畫面看到安裝過程]
-> `python -m pip install -e .`
-
-"It installs with one dependency for the charts, matplotlib."
-
-> [切到一個 python / notebook,執行 import]
-
-"Now I can import it anywhere — `import simple_eda as eda`."
-
-> [打開 README.md,往下滑一下]
-
-"And here's the README — it shows the install command and a quick usage
-example, so anyone can get started in a few lines."
+**錄之前先準備好 3 樣東西:**
+1. VS Code 開著,終端機在下方
+2. `README.md` 開在一個分頁
+3. 先跑過一次 `python examples/demo.py`,確認三張圖會跳出來
 
 ---
 
-## Part 2 — two favorite visualizations + aesthetics  ⏱ ~0:30–1:20
+## Part 1 — install + import + README  ⏱ 0:00–0:30
 
-> [執行 `python examples/demo.py`,圖跳出來]
-
-"These are my two favorite visualizations."
-
-> [指 plot_missing 那張圖]
-
-"The first is **plot_missing** — a horizontal bar chart of missing values
-per column. I made a few deliberate aesthetic choices. I use **horizontal
-bars** so the column names read left-to-right without tilting the labels,
-and I **print the count right on each bar** so you don't trace back to the
-axis."
-
-> [指 plot_correlation 那張圖]
-
-"The second is **plot_correlation** — a heatmap of how the numeric columns
-relate. Here I chose a **diverging red–blue colormap centered at zero**,
-because correlation runs from minus one to plus one — a two-sided scale — so
-red for positive and blue for negative fits the data better than a single
-color ramp."
-
-"Across the whole library I kept **one muted-teal accent color** and
-**removed the top and right borders**, so every chart looks consistent and
-the data stands out instead of the frame."
+| 畫面動作（做什麼） | 台詞（唸什麼） |
+|---|---|
+| 對著鏡頭 / 秀 VS Code | "Hi, this is my Python visualization library, **simple-eda-yujiachang**." |
+| 點終端機，輸入並執行 `python -m pip install -e .` | "First, let me install it with pip." |
+| 等它跑完，指著 `Successfully installed` | "It installs with one dependency for the charts — matplotlib." |
+| 輸入 `python`,然後打 `import simple_eda as eda` | "Now I can import it anywhere — `import simple_eda as eda`." |
+| 切到 `README.md` 分頁,往下慢慢滑一遍 | "And here's the README — it shows the install command and a short usage example, so anyone can start in just a few lines." |
 
 ---
 
-## Part 3 — two problems + how I solved them  ⏱ ~1:20–2:00
+## Part 2 — two favorite visualizations + aesthetics  ⏱ 0:30–1:20
 
-"I ran into two problems while building this."
-
-"**First**, when I ran `twine check` on my built package, it failed with an
-error about an unrecognized `license-file` metadata field. The cause was an
-**outdated packaging library** that didn't understand the newer metadata
-format. I fixed it by building and checking inside a **clean virtual
-environment** with an up-to-date toolchain, and then it passed."
-
-"**Second**, on pandas 3.0 my `categorical_columns` function raised a
-**deprecation warning** about selecting object versus string dtypes. I
-checked it and confirmed it was only a backward-compatibility notice — the
-output was still correct — so I **kept the version that stays compatible
-with pandas 1.5 and up** instead of breaking older users."
-
-"That's my library — thanks for watching!"
+| 畫面動作（做什麼） | 台詞（唸什麼） |
+|---|---|
+| 終端機執行 `python examples/demo.py`,等圖跳出來 | "Let me run a quick demo to show my two favorite visualizations." |
+| 把 **plot_missing**(長條圖)那個視窗拉到最前面 | "The first one is **plot_missing** — a horizontal bar chart of the missing values in each column." |
+| 用滑鼠指著長條和上面的數字 | "I made a few deliberate choices here: I use **horizontal bars** so the column names read left-to-right without tilting them, and I **print the count right on each bar** so you never have to trace back to the axis." |
+| 把 **plot_correlation**(熱圖)視窗拉到最前面 | "The second one is **plot_correlation** — a heatmap of how the numeric columns relate to each other." |
+| 指著紅色和藍色的格子 | "I chose a **diverging red-and-blue colormap centered at zero**, because correlation goes from minus one to plus one. Red means positive, blue means negative — a two-sided scale fits the data much better than a single-color ramp." |
+| 手指掃過兩張圖，比一下整體風格 | "Across the whole library I kept **one muted-teal accent color** and **removed the top and right borders**, so every chart looks consistent and the data stands out instead of the frame." |
 
 ---
 
-## 錄完的收尾清單
+## Part 3 — two problems + how I solved them  ⏱ 1:20–2:00
+
+| 畫面動作（做什麼） | 台詞（唸什麼） |
+|---|---|
+| 回到鏡頭 / 秀程式碼都可以 | "I ran into two problems while building this." |
+| （可選）秀 `pyproject.toml` 或講就好 | "**First**, when I ran `twine check` on my built package, it failed with an error about an unrecognized `license-file` field. The cause was an **outdated packaging library** that didn't understand the newer metadata format. I fixed it by building inside a **clean virtual environment** with an up-to-date toolchain, and then it passed." |
+| （可選）秀 `core.py` 的 `categorical_columns` | "**Second**, on pandas 3.0 my `categorical_columns` function raised a **deprecation warning**. I checked it and confirmed it was only a backward-compatibility notice — the output was still correct — so I **kept the version that stays compatible with pandas 1.5 and up** instead of breaking older users." |
+| 對鏡頭收尾微笑 | "That's my library — thanks for watching!" |
+
+---
+
+## ✅ 錄完的收尾清單
 - [ ] Zoom 用 **Record to the Cloud** 錄
-- [ ] 錄好後開 share settings,**關掉 passcode**
-- [ ] **無痕視窗**貼連結測試:不用登入就能看 = OK
-- [ ] 連結貼到作業的 **Website URL** 欄,今天 7/31 11:59pm 前交
+- [ ] 錄好後開 recording 的 share settings,**關掉 passcode**(allow anyone with the link)
+- [ ] 開 **無痕視窗** 貼連結測試:不用登入就能看 = OK
+- [ ] 連結貼到作業的 **Website URL** 欄
+- [ ] 今天 **7/31 11:59pm PDT** 前交
